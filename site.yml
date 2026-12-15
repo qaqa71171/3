@@ -1,3 +1,4 @@
+
 ---
 - name: Configure website with Nginx
   hosts: all
@@ -36,12 +37,15 @@
         src: templates/nginx.conf.j2
         dest: /etc/nginx/conf.d/my-ansible-site.conf
         mode: "0644"
+      notify: Reload Nginx
 
     - name: Check Nginx configuration
       ansible.builtin.command: nginx -t
       changed_when: false
 
+  handlers:
     - name: Reload Nginx
       ansible.builtin.service:
         name: nginx
         state: reloaded
+
